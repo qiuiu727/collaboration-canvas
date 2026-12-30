@@ -1,0 +1,24 @@
+{
+  "canvas-session": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/canvas-hook.mjs",
+        "timeout": 3
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/canvas-hook.mjs",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

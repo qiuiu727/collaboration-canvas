@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "canvas": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/scripts/canvas-mcp.mjs"],
+      "env": {
+        "CANVAS_BRIDGE_URL": "${CANVAS_BRIDGE_URL}",
+        "CANVAS_BRIDGE_TOKEN": "${CANVAS_BRIDGE_TOKEN}",
+        "NO_PROXY": "127.0.0.1,localhost"
+      },
+      "variables": [
+        {
+          "name": "CANVAS_BRIDGE_URL",
+          "title": "协作画布本机地址",
+          "description": "从协作画布复制以 http://127.0.0.1 开头的配对地址。"
+        },
+        {
+          "name": "CANVAS_BRIDGE_TOKEN",
+          "title": "会话配对令牌",
+          "description": "使用协作画布为此会话生成的令牌。"
+        }
+      ],
+      "enabledTools": ["canvas_register", "canvas_claim", "canvas_complete"],
+      "tools": {
+        "canvas_register": { "eager": true },
+        "canvas_claim": { "eager": true },
+        "canvas_complete": { "eager": true }
+      }
+    }
+  }
+}

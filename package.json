@@ -1,0 +1,47 @@
+{
+  "name": "collaboration-canvas",
+  "productName": "协作画布",
+  "version": "0.8.0",
+  "private": true,
+  "license": "MIT",
+  "description": "面向 Windows 的本地协作画布",
+  "author": {
+    "name": "协作画布"
+  },
+  "main": "src/desktop/main.cjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "local.collab.canvas",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": ".package-work/output",
+      "buildResources": "src/desktop/assets"
+    },
+    "files": [
+      "src/**/*",
+      "src/integrations/codex/.mcp.json",
+      "src/integrations/codex/.codex-plugin/plugin.json",
+      "package.json"
+    ],
+    "win": {
+      "icon": "src/desktop/assets/canvas.ico",
+      "signExecutable": false,
+      "artifactName": "collaboration-canvas-${version}-win-${arch}.${ext}",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}

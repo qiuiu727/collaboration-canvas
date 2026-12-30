@@ -1,0 +1,12 @@
+{
+  "canvas-identity": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/show-conversation-id.mjs",
+        "timeout": 3
+      }
+    ]
+  }
+}

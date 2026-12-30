@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "canvas_bridge": {
+      "command": "node",
+      "args": [
+        "scripts/canvas-mcp.mjs"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "CANVAS_BRIDGE_URL",
+        "CANVAS_BRIDGE_TOKEN"
+      ]
+    }
+  }
+}

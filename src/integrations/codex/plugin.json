@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "canvas-codex-bridge",
+  "version": "0.1.0",
+  "description": "在已配对的本机 Codex 会话领取并提交协作画布任务。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "协作画布",
+        "shortDescription": "本机会话协作和回执",
+        "longDescription": "在 Codex 会话中登记当前会话，按交付编号领取已授权的协作任务并交回文字方案或一个回问。",
+        "developerName": "协作画布本地项目",
+        "category": "Productivity",
+        "capabilities": [],
+        "composerIcon": "./assets/canvas.png",
+        "logo": "./assets/canvas.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

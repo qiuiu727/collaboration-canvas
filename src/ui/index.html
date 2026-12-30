@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>协作画布</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/canvas.css">
+  <link rel="stylesheet" href="/activity.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M6 7.5h9.2l4.4 7.2H10.4z" fill="#f3f7ff"/><path d="M11.2 17h9.2l4.6 7.5h-9.2z" fill="#c7dcff"/><path d="m18 7.5 4.6 7.3H29l-4.5-7.3z" fill="#83adff"/></symbol>
+  
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><g stroke="none"><path fill="#40c58d" d="M9 3h6L5 21l-3-5.2Z"/><path fill="#f5c461" d="M9 3h6l7 12H16z"/><path fill="#7fa8ff" d="M8 15h14l-3.5 6H4.7z"/></g></symbol>
+  <symbol id="i-codex" viewBox="0 0 24 24"><path d="m4 7 5 5-5 5m8-1h7" stroke-width="2.1"/></symbol>
+  <symbol id="i-antigravity" viewBox="0 0 24 24"><path d="M2 18c4.2.6 6-1.9 7.8-8.2l1-3.3c.3-1.1 1.9-1.2 2.3 0l1.5 4.2c1.9 5.3 3.4 7.9 7.4 7.3" stroke-width="2.2"/></symbol>
+  
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v6a3 3 0 0 0 3 3h6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="2.7"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-prompt" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 5h.1m5.9 0h.1M9 12h.1m5.9 0h.1M9 19h.1m5.9 0h.1" stroke-width="3"/></symbol>
+</svg>
+
+<div class="workspace">
+  <header class="brandbar">
+    <div class="brand"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-logo"/></svg></span><span>协作画布</span></div>
+    <div class="header-side"><button id="settings-btn" class="icon-btn" title="项目设置" aria-label="项目设置"><svg><use href="#i-settings"/></svg></button></div>
+  </header>
+  <div class="layout" id="layout">
+    <aside class="left-panel">
+      <div class="rail-top"><h2>工作区</h2><button class="icon-btn rail-toggle" id="collapse-left" aria-label="收起左侧栏" title="收起左侧栏"><svg><use href="#i-panel"/></svg></button></div>
+      <div class="workspace-navigation">
+        <label class="workflow-mode-label" for="workflow-mode"><span>工作流模式</span>
+          <select id="workflow-mode" disabled>
+            <option value="single">单次输入工作流</option>
+            <option value="goal">面向目标工作流</option>
+          </select>
+        </label>
+        <div class="project-switch">
+          <span class="project-icon"><svg><use href="#i-folder"/></svg></span>
+          <label><span>当前项目</span><select id="project-select" aria-label="切换项目"></select></label>
+          <svg class="select-indicator"><use href="#i-down"/></svg>
+        </div>
+        <div class="project-actions">
+          <button class="text-btn" id="new-project" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>新建项目</button>
+          <button class="text-btn" id="rename-project" type="button" disabled>重命名</button>
+          <button class="text-btn delete-project" id="delete-project" type="button" disabled>删除项目</button>
+        </div>
+        <button class="outline-btn project-directory" id="project-directory" type="button" hidden><svg aria-hidden="true"><use href="#i-folder"/></svg><span>添加项目文件夹</span></button>
+      </div>
+      <div class="left-content" id="project-resources" hidden>
+        <section class="side-section">
+          <div class="section-heading"><h3>已接入会话</h3><button class="text-btn roster-connect" id="connections-btn" title="管理已接入的会话"><svg aria-hidden="true"><use href="#i-settings"/></svg>接入对话</button></div>
+          <div class="roster-pairing">
+            <button type="button" class="outline-btn pairing-start" id="start-pairing-btn" disabled><svg aria-hidden="true"><use href="#i-plus"/></svg>开始配对</button>
+            <div class="pairing-requests" id="pairing-requests" aria-label="会话配对申请"></div>
+            <button type="button" class="text-btn pairing-cancel" id="cancel-pairing-btn" hidden>取消配对</button>
+            <p class="pairing-feedback" id="pairing-feedback" role="status" hidden></p>
+          </div>
+          <div id="session-list"></div>
+        </section>
+        <section class="side-section files-section">
+          <div class="section-heading"><h3>项目文件</h3></div>
+          <button class="side-card file-card" id="local-btn"><span class="side-icon neutral"><svg><use href="#i-folder"/></svg></span><span class="side-card-copy"><strong>本地文件</strong><small id="local-label">选择项目目录</small></span><svg class="mini-arrow"><use href="#i-chevron"/></svg></button>
+          <button class="side-card file-card" id="drive-btn" aria-label="Google Drive" aria-describedby="drive-label"><span class="side-icon drive-icon"><svg><use href="#i-drive"/></svg></span><span class="side-card-copy"><strong>Google Drive</strong><small id="drive-label">未授权</small></span><svg class="mini-arrow"><use href="#i-chevron"/></svg></button>
+        </section>
+      </div>
+      <section class="workflow-field goal-field" id="workflow-input-panel" aria-labelledby="goal-input-title">
+        <div class="composer-heading">
+          <label id="goal-input-title" for="goal-input">输入</label>
+          <label id="wait-for-input-option" hidden><input type="checkbox" id="wait-for-input">开始后等待输入</label>
+        </div>
+        <textarea id="goal-input" maxlength="6000" placeholder="写下本次要发给会话的内容" aria-describedby="guidance-destination guidance-status" disabled></textarea>
+        <div class="composer-actions">
+          <div class="composer-target">
+            <span id="guidance-destination"></span>
+            <select id="guidance-target" aria-label="引导接收会话" hidden></select>
+          </div>
+          <button type="button" class="text-btn" id="save-goal" disabled><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-guidance-submit-label>保存输入</span></button>
+        </div>
+        <p id="guidance-status" role="status"></p>
+      </section>
+      <div class="rail-foot"><svg><use href="#i-check"/></svg><span id="save-status" class="save-status" aria-live="polite"></span><button type="button" class="text-btn" id="retry-save" hidden>重试保存</button></div>
+    </aside>
+    <main class="main-panel">
+      <header class="commandbar">
+        <div class="canvas-topbar">
+          <div class="canvas-heading">
+            <svg aria-hidden="true"><use href="#i-flow"/></svg>
+            <h1>流程画布</h1>
+            <span id="canvas-project-name"></span>
+          </div>
+          <div class="run-tools">
+            <span id="run-state" class="pill"><i></i>就绪</span>
+            <button class="outline-btn" id="bridge-needed" hidden>查看接入状态</button>
+            <button class="primary-btn" id="start-btn" aria-describedby="run-boundary"><svg><use href="#i-play"/></svg><span>开始协作</span></button>
+            <button class="outline-btn" id="pause-btn" hidden><svg><use href="#i-pause"/></svg>暂停</button>
+            <button class="outline-btn stop-btn" id="stop-btn" hidden><svg><use href="#i-stop"/></svg>停止</button>
+          </div>
+        </div>
+        <div class="workflow-settings">
+          <section class="workflow-config" id="workflow-config" aria-label="目标工作流设置" hidden>
+            <label class="workflow-edit" for="workflow-objective"><span>项目目标</span><textarea id="workflow-objective" maxlength="6000" placeholder="写下最终要交付什么"></textarea></label>
+            <label class="workflow-edit" for="workflow-criteria"><span>完成标准</span><textarea id="workflow-criteria" maxlength="3000" placeholder="写下判定成品合格的条件"></textarea></label>
+            <div class="workflow-settings-actions">
+              <button type="button" class="text-btn" id="save-workflow" disabled>保存设置</button>
+            </div>
+          </section>
+          <p class="workflow-validation" id="workflow-validation" role="status" hidden></p>
+        </div>
+        <div class="run-control-stack">
+          <p class="run-boundary" id="run-boundary"><strong>仅讨论与起草</strong><span>回合工具检查依赖宿主钩子，文件权限沿用宿主会话。</span></p>
+          <div class="run-start-request" id="run-start-request" hidden>
+            <span id="run-request-text" role="status"></span>
+            <div class="run-request-actions" id="run-request-actions"></div>
+          </div>
+        </div>
+      </header>
+      <section id="workspace-empty" class="workspace-empty" aria-labelledby="workspace-empty-title" hidden>
+        <svg aria-hidden="true"><use href="#i-folder"/></svg>
+        <h2 id="workspace-empty-title">还没有项目</h2>
+        <p>在左侧点击「新建项目」开始。</p>
+      </section>
+      <section id="canvas-host" class="canvas-host" aria-label="流程画布"></section>
+    </main>
+    <aside class="right-panel activity-panel">
+      <div class="rail-top"><svg class="activity-icon"><use href="#i-activity"/></svg><h2>协作进度</h2><span class="live-mark" id="live-mark" hidden></span><button class="icon-btn rail-toggle right-toggle" id="collapse-right" aria-label="收起右侧栏" title="收起右侧栏"><svg><use href="#i-panel"/></svg></button></div>
+      <section class="workflow-field output-field" id="workflow-output-panel" aria-labelledby="finished-output-title" hidden>
+        <div class="output-field-heading">
+          <label id="finished-output-title" for="finished-output"><svg aria-hidden="true"><use href="#i-prompt"/></svg>成品输出</label>
+          <button type="button" class="text-btn" id="copy-output" disabled><svg aria-hidden="true"><use href="#i-copy"/></svg>复制成品</button>
+        </div>
+        <textarea id="finished-output" readonly aria-describedby="output-status"></textarea>
+        <p id="output-status" role="status">协作完成后显示成品。</p>
+      </section>
+      <div class="right-content activity-rail" id="activity-rail" aria-label="协作进度与交接"></div>
+    </aside>
+  </div>
+</div>
+<dialog id="modal" class="modal" aria-labelledby="modal-title"><div class="modal-wrap"><header><h2 id="modal-title"></h2><button class="icon-btn" type="button" id="close-modal" aria-label="关闭"><svg><use href="#i-x"/></svg></button></header><div id="modal-body" class="modal-body"></div></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

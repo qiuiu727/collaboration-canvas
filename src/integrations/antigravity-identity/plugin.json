@@ -1,0 +1,7 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "collab-canvas-identity",
+  "displayName": "协作画布会话编号",
+  "version": "0.1.0",
+  "description": "首次配对时，在 Antigravity 中显示当前测试会话的编号。"
+}

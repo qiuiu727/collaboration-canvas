@@ -1,0 +1,8 @@
+{
+  "display_name": "协作画布唤醒",
+  "description": "接收本机协作画布发给已配对会话的唤醒请求。",
+  "command": "node",
+  "args": ["worker.mjs"],
+  "env": { "NO_PROXY": "127.0.0.1,localhost" },
+  "restart_policy": "on-failure"
+}

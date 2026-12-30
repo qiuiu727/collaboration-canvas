@@ -1,0 +1,10 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "collab-canvas",
+  "displayName": "协作画布",
+  "version": "0.1.0",
+  "description": "在配对的 Antigravity 会话中领取和回复本机协作画布任务。",
+  "suggestedPrompts": [
+    "使用 /collab-canvas 处理已派发的协作画布任务。"
+  ]
+}
